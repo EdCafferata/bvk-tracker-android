@@ -110,7 +110,27 @@ object AlltrexxKoppeling {
         }.recoverCatching { e -> throw (e as? Fout ?: Fout.Server) }
     }
 
-    /** Wist de sleutel lokaal (de tracker verloopt vanzelf op de server). */
+    /**
+     * Wist tracker, bootnaam en alle posities op alltrexx.live (AVG art. 17) en ontkoppelt daarna lokaal.
+     * 403 = sleutel onbekend/al verwijderd → ook lokaal ontkoppelen. Bij 429 of geen netwerk blijft de
+     * sleutel staan, anders kan de gebruiker zelf niets meer wissen. Geeft het aantal gewiste posities.
+     */
+    suspend fun wisAlles(): Result<Int> = withContext(Dispatchers.IO) {
+        runCatching {
+            val t = token ?: return@runCatching 0
+            val (code, antwoord) = post("$BASIS/api/mobiel/verwijder", JSONObject().put("token", t).toString())
+            val aantal = when {
+                code == 403 -> 0
+                code == 429 -> throw Fout.TeVaak
+                code !in 200..299 -> throw Fout.Server
+                else -> runCatching { JSONObject(antwoord).optInt("posities", 0) }.getOrDefault(0)
+            }
+            ontkoppel()
+            aantal
+        }.recoverCatching { e -> throw (e as? Fout ?: Fout.Server) }
+    }
+
+    /** Wist de sleutel lokaal; de gegevens op de server blijven staan volgens de bewaartermijn. */
     fun ontkoppel() {
         token = null
         prefs?.edit()?.clear()?.apply()
