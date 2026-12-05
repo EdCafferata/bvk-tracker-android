@@ -1,0 +1,24 @@
+BVK Tracker es un rastreador GPX gratuito, creado originalmente para la Blocq van Kuffeler (WSV Blocq Kuffeler), útil para cualquiera que quiera registrar su ruta en el agua o en movimiento.
+
+🗺️ CAPAS DE MAPA
+Elige OpenStreetMap, Street Map (Esri) u OpenTopoMap, con señales marítimas de OpenSeaMap superpuestas de forma opcional.
+
+📍 SEGUIMIENTO GPS EN VIVO
+Inicia/detén tu recorrido con un toque, ve la distancia y la velocidad en vivo y guarda tu ruta como archivo GPX estándar.
+
+🛟 TU RECORRIDO NUNCA SE PIERDE
+Mientras grabas, la app guarda una copia de recuperación. Si Android cierra la app, tu recorrido aparecerá en tu lista la próxima vez que la abras. Al guardar nunca se sobrescribe otro recorrido.
+
+🌬️ CLIMA Y NIVEL DEL AGUA
+Viento (Beaufort y nudos), temperatura y el nivel actual del agua en el Markermeer (Rijkswaterstaat), directamente en pantalla.
+
+📤 EXPORTAR Y COMPARTIR
+Cada recorrido grabado se guarda como archivo .gpx, listo para compartir o importar en otras apps de navegación.
+
+🌐 COMPARTIR EN VIVO (OPCIONAL)
+Si lo activas tú mismo, tu barco aparece en vivo en el mapa de la BVK en alltrexx.live: vincúlalo con el nombre de tu barco y tu posición se comparte aproximadamente cada 15 segundos. Al desactivarlo o desvincularlo se detiene de inmediato. Si está desactivado, no se envía nada.
+
+💶 GRATIS
+Sin suscripción, sin muro de pago, sin necesidad de cuenta.
+
+Tus recorridos se quedan en tu propio dispositivo. Sin cuenta y sin rastrearte como usuario; solo si activas tú mismo el modo en vivo se envían el nombre de tu barco y tu posición a alltrexx.live. El clima se consulta para un punto fijo del Markermeer, no para tu ubicación.
