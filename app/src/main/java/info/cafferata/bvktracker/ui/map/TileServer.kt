@@ -11,6 +11,9 @@ enum class TileServer(
     val subdomains: List<String>,
     val maximumZ: Int,
     val tileSize: Int,
+    /** Verplichte bronvermelding, zichtbaar op de kaart; tik opent [attributionUrl]. */
+    val attribution: String,
+    val attributionUrl: String,
     /** true for overlays that draw on top of a base layer rather than replacing it. */
     val isOverlay: Boolean = false,
 ) {
@@ -20,6 +23,8 @@ enum class TileServer(
         subdomains = listOf("a", "b", "c"),
         maximumZ = 19,
         tileSize = 256,
+        attribution = "© OpenStreetMap-bijdragers",
+        attributionUrl = "https://www.openstreetmap.org/copyright",
     ),
     // CARTO_DB serveert sinds okt 2026 een Esri keyless basemap (Carto heeft z'n gratis
     // keyless basemaps afgeknepen: "API KEY REQUIRED"). Esri = keyless, geen account.
@@ -31,6 +36,8 @@ enum class TileServer(
         subdomains = emptyList(),
         maximumZ = 19,
         tileSize = 256,
+        attribution = "Powered by Esri · Esri, HERE, Garmin, © OpenStreetMap-bijdragers",
+        attributionUrl = "https://www.esri.com/",
     ),
     OPEN_TOPO_MAP(
         displayName = "OpenTopoMap",
@@ -38,6 +45,8 @@ enum class TileServer(
         subdomains = listOf("a", "b", "c"),
         maximumZ = 17,
         tileSize = 256,
+        attribution = "© OpenStreetMap-bijdragers, SRTM · © OpenTopoMap (CC-BY-SA)",
+        attributionUrl = "https://opentopomap.org/about",
     ),
     OPEN_SEA_MAP(
         displayName = "OpenSeaMap",
@@ -45,6 +54,8 @@ enum class TileServer(
         subdomains = emptyList(),
         maximumZ = 18,
         tileSize = 256,
+        attribution = "© OpenSeaMap-bijdragers",
+        attributionUrl = "https://www.openseamap.org/",
         isOverlay = true,
     ),
 }

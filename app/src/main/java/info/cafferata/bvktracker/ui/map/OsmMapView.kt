@@ -1,16 +1,20 @@
 package info.cafferata.bvktracker.ui.map
 
 import android.graphics.Color
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SmallFloatingActionButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -20,7 +24,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import info.cafferata.bvktracker.gpx.GpxPoint
 import org.osmdroid.util.GeoPoint
@@ -98,6 +104,30 @@ fun OsmMapView(
 
     Box(modifier = modifier.fillMaxSize()) {
         AndroidView(factory = { mapView }, modifier = Modifier.fillMaxSize())
+
+        // Bronvermelding (verplicht voor OpenStreetMap e.a.): onder de bovenste knoppenrij,
+        // want onderin liggen de weer-/afstandkaarten eroverheen.
+        val uriHandler = LocalUriHandler.current
+        Column(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .statusBarsPadding()
+                .padding(top = 64.dp, end = 12.dp),
+            horizontalAlignment = Alignment.End,
+        ) {
+            listOfNotNull(baseLayer, TileServer.OPEN_SEA_MAP.takeIf { showSeaMarks }).forEach { server ->
+                Text(
+                    server.attribution,
+                    color = androidx.compose.ui.graphics.Color.Black,
+                    fontSize = 10.sp,
+                    lineHeight = 14.sp,
+                    modifier = Modifier
+                        .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.75f))
+                        .clickable { runCatching { uriHandler.openUri(server.attributionUrl) } }
+                        .padding(horizontal = 6.dp, vertical = 2.dp),
+                )
+            }
+        }
 
         // Eigen zoom +/- knoppen (vervangt osmdroid's crashende ingebouwde knoppen)
         // Rechts in het midden: onderin liggen de weer-/afstandkaarten en de startknop eroverheen.
