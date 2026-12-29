@@ -8,11 +8,11 @@ Android port of [BVK GPX Tracker](https://github.com/EdCafferata/BVK-GpxTracker)
 
 🟢 **Live on Google Play** since 29 November 2026 (1.1.0, vc6): https://play.google.com/store/apps/details?id=info.cafferata.bvktracker
 
-Native Kotlin + Jetpack Compose. This is **Milestone 1** of the Android port — the core tracker. It mirrors the iOS app's map + GPS recording + GPX export, not (yet) the weather/water-level overlays, scale bar, full preferences screen, or Watch companion app. See the project's own scoping notes for the full roadmap.
+Native Kotlin + Jetpack Compose. It covers the core of the iOS app: map, GPS recording and GPX export, plus wind, temperature, water level and optional live sharing. The OpenWeatherMap overlays, scale bar, full preferences screen and Watch companion app are not ported yet.
 
 ## Status
 
-**Working (Milestone 1):**
+**Working:**
 - Map view (osmdroid) with switchable base layers: OpenStreetMap, Carto DB, Carto DB Retina, OpenTopoMap, Carto DB Dark Matter — the free/open-source equivalent of the iOS app's `GPXTileServer` list (Apple Maps/Apple Satellite have no Android equivalent and are dropped; OSM is the default base layer instead)
 - OpenSeaMap sea-marks overlay toggle
 - Live GPS tracking via a foreground service (works in the background, matching the iOS app's `allowsBackgroundLocationUpdates`) — uses the plain platform `LocationManager`, not the Play Services fused location client, so it works on every Android device without a Google Play Services dependency
@@ -21,9 +21,14 @@ Native Kotlin + Jetpack Compose. This is **Milestone 1** of the Android port —
 - Saved-tracks list with delete
 - Verified end-to-end on the emulator with simulated GPS movement: map loads real tiles at the Blocq van Kuffeler coordinates, tracking records points, saved GPX file is valid, share sheet and delete both work
 
-**Not yet ported (see the project roadmap for the planned milestones):**
-- Live weather (wind, Beaufort, temperature, waves) via Open-Meteo
-- Water level (RWS DDAPI, Markermeer)
+**New in 1.1.0:**
+- Wind, temperature and water level (Open-Meteo and Rijkswaterstaat) for a fixed point at the Markermeer; your own location is not sent for this. Missing values show as "—"
+- Recovery copy of the running recording, put back as a normal file if Android closed the app
+- Optional live sharing on [alltrexx.live](https://alltrexx.live) (info menu), off by default, at most one position every 15 seconds
+
+**Not yet ported:**
+- Waves, air pressure, rain and visibility from the iOS info bar
+- Translations (the app is Dutch only, iOS has 11 languages)
 - OpenWeatherMap tile overlays + legend
 - Custom scale bar
 - Full preferences screen (imperial units, track interval, charger mode, activity type, ...)
